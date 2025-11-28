@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Klinik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>Klinik Sehat</h2>
+        <ul>
+            <li onclick="showPage('dashboard'); closeSidebarOnMobile()">Dashboard</li>
+            <li onclick="showPage('pasien'); closeSidebarOnMobile()">Data Pasien</li>
+            <li onclick="showPage('obat'); closeSidebarOnMobile()">Obat</li>
+        </ul>
+    </aside>
+
+    <div class="overlay" id="sidebarOverlay" onclick="closeSidebarOnMobile(); hideOverlay()"></div>
+
+    <main class="content">
+
+        <section id="dashboard" class="page active">
+            <h1>Dashboard Klinik</h1>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Pasien Hari Ini</h3>
+                    <p id="pasienHariIni">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Pasien</h3>
+                    <p id="totalPasien">0</p>
+                </div>
+
+                <div class="card alert">
+                    <h3>Stok Obat Menipis</h3>
+                    <p id="stokMenipis">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="pasien" class="page">
+            <div class="header-section">
+                <h1>Data Pasien</h1>
+                <button onclick="openModal('modalTambahPasien')" class="btn">Tambah Pasien</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>NIK</th>
+                        <th>Tgl Lahir</th>
+                        <th>No HP</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelPasien"></tbody>
+            </table>
+        </section>
+
+        <section id="obat" class="page">
+            <div class="header-section">
+                <h1>Data Obat</h1>
+                <button onclick="openModal('modalTambahObat')" class="btn">Tambah Obat</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Obat</th>
+                        <th>Stok</th>
+                        <th>Satuan</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelObat"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <div class="modal" id="modalTambahPasien">
+        <div class="modal-content">
+            <h2>Tambah Pasien</h2>
+
+            <input id="p_nama" placeholder="Nama">
+            <input id="p_nik" placeholder="NIK (minimal 16 karakter)" maxlength="20">
+            <input id="p_lahir" type="date">
+            <input id="p_hp" placeholder="No HP">
+
+            <button class="btn" onclick="tambahPasien()">Simpan</button>
+            <button class="btn danger" onclick="closeModal('modalTambahPasien')">Batal</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modalEditPasien">
+        <div class="modal-content">
+            <h2>Edit Pasien</h2>
+
+            <input id="ep_nama">
+            <input id="ep_nik" maxlength="20">
+            <input id="ep_lahir" type="date">
+            <input id="ep_hp">
+
+            <button class="btn" onclick="updatePasien()">Update</button>
+            <button class="btn danger" onclick="closeModal('modalEditPasien')">Batal</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modalTambahObat">
+        <div class="modal-content">
+            <h2>Tambah Obat</h2>
+
+            <input id="o_nama" placeholder="Nama Obat">
+            <input id="o_stok" type="number" placeholder="Stok" min="1">
+            <select id="o_satuan">
+                <option value="">Pilih Satuan</option>
+                <option value="pcs">Pcs</option>
+                <option value="pak">Pak</option>
+                <option value="ktk">Ktk</option>
+                <option value="dus">Dus</option>
+            </select>
+
+            <button class="btn" onclick="tambahObat()">Simpan</button>
+            <button class="btn danger" onclick="closeModal('modalTambahObat')">Batal</button>
+        </div>
+    </div>
+
+    <div class="modal" id="modalEditObat">
+        <div class="modal-content">
+            <h2>Edit Obat</h2>
+
+            <input id="eo_nama">
+            <input id="eo_stok" type="number" min="1">
+            <select id="eo_satuan">
+                <option value="">Pilih Satuan</option>
+                <option value="pcs">Pcs</option>
+                <option value="pak">Pak</option>
+                <option value="ktk">Ktk</option>
+                <option value="dus">Dus</option>
+            </select>
+
+            <button class="btn" onclick="updateObat()">Update</button>
+            <button class="btn danger " onclick="closeModal('modalEditObat')">Batal</button>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
